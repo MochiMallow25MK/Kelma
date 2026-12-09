@@ -1,6 +1,72 @@
 <?php
 require 'includes/config.php';
 require 'includes/header.php';
+
+$successMsg = '';
+$errorMsg   = '';
+
+$formData = [
+    'name'    => '',
+    'email'   => '',
+    'inquiry' => '',
+    'subject' => '',
+    'message' => '',
+];
+
+$allowedInquiries = ['parent', 'therapist', 'other'];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
+    $formData['name']    = trim($_POST['name'] ?? '');
+    $formData['email']   = trim($_POST['email'] ?? '');
+    $formData['inquiry'] = trim($_POST['inquiry'] ?? '');
+    $formData['subject'] = trim($_POST['subject'] ?? '');
+    $formData['message'] = trim($_POST['message'] ?? '');
+
+    if (
+        $formData['name'] === '' ||
+        $formData['email'] === '' ||
+        !filter_var($formData['email'], FILTER_VALIDATE_EMAIL) ||
+        !in_array($formData['inquiry'], $allowedInquiries, true) ||
+        $formData['subject'] === '' ||
+        $formData['message'] === ''
+    ) {
+        $errorMsg = 'Please fill out all fields with a valid email address and inquiry type.';
+    } elseif (!isset($db) || !($db instanceof mysqli)) {
+        $errorMsg = 'Database connection is not available.';
+    } else {
+        $sql = "INSERT INTO contact_messages (full_name, email, inquiry_type, subject, message)
+                VALUES (?, ?, ?, ?, ?)";
+        $stmt = $db->prepare($sql);
+
+        if ($stmt) {
+            $stmt->bind_param(
+                'sssss',
+                $formData['name'],
+                $formData['email'],
+                $formData['inquiry'],
+                $formData['subject'],
+                $formData['message']
+            );
+
+            if ($stmt->execute()) {
+                $successMsg = 'Thank you! Your message has been sent and saved.';
+                $formData = [
+                    'name'    => '',
+                    'email'   => '',
+                    'inquiry' => '',
+                    'subject' => '',
+                    'message' => '',
+                ];
+            } else {
+                $errorMsg = 'Something went wrong while saving your message. Please try again.';
+            }
+
+            $stmt->close();
+        } else {
+            $errorMsg = 'Failed to prepare the database statement.';
+        }
+    }
+}
 ?>
 
 <style>
@@ -226,6 +292,26 @@ require 'includes/header.php';
     background: var(--coral-dark);
     color: white;
     transform: translateY(-3px);
+}
+
+.form-alert {
+    padding: 14px 18px;
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.form-alert-success {
+    background: var(--soft-mint);
+    color: #1b6b4b;
+    border: 1px solid var(--mint);
+}
+
+.form-alert-error {
+    background: var(--peach);
+    color: #a83226;
+    border: 1px solid var(--coral);
 }
 
 /* =========================
@@ -473,6 +559,18 @@ require 'includes/header.php';
                     we can help. We'll be happy to hear from you!
                 </p>
 
+                <?php if ($successMsg !== ''): ?>
+                    <div class="form-alert form-alert-success">
+                        <?= e($successMsg) ?>
+                    </div>
+                <?php endif; ?>
+
+                <?php if ($errorMsg !== ''): ?>
+                    <div class="form-alert form-alert-error">
+                        <?= e($errorMsg) ?>
+                    </div>
+                <?php endif; ?>
+
                 <form action="" method="POST">
 
                     <div class="row">
@@ -489,6 +587,7 @@ require 'includes/header.php';
                                 id="name"
                                 name="name"
                                 placeholder="Enter your name"
+                                value="<?= e($formData['name']) ?>"
                                 required
                             >
 
@@ -507,6 +606,7 @@ require 'includes/header.php';
                                 id="email"
                                 name="email"
                                 placeholder="example@email.com"
+                                value="<?= e($formData['email']) ?>"
                                 required
                             >
 
@@ -526,19 +626,19 @@ require 'includes/header.php';
                         required
                     >
 
-                        <option value="" selected disabled>
+                        <option value="" <?= $formData['inquiry'] === '' ? 'selected' : '' ?> disabled>
                             Select your inquiry type
                         </option>
 
-                        <option value="parent">
+                        <option value="parent" <?= $formData['inquiry'] === 'parent' ? 'selected' : '' ?>>
                             Parent
                         </option>
 
-                        <option value="therapist">
+                        <option value="therapist" <?= $formData['inquiry'] === 'therapist' ? 'selected' : '' ?>>
                             Speech Therapist
                         </option>
 
-                        <option value="other">
+                        <option value="other" <?= $formData['inquiry'] === 'other' ? 'selected' : '' ?>>
                             Other
                         </option>
 
@@ -555,6 +655,7 @@ require 'includes/header.php';
                         id="subject"
                         name="subject"
                         placeholder="What is your message about?"
+                        value="<?= e($formData['subject']) ?>"
                         required
                     >
 
@@ -569,7 +670,7 @@ require 'includes/header.php';
                         name="message"
                         placeholder="Communicate your thoughts with us..."
                         required
-                    ></textarea>
+                    ><?= e($formData['message']) ?></textarea>
 
 
                     <button
@@ -613,6 +714,5 @@ require 'includes/header.php';
 </section>
 
 </div>
-
 
 <?php require 'includes/footer.php'; ?>
