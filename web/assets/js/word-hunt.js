@@ -129,7 +129,7 @@
     }
     if (gained > 0 && $('starOverlay')) {
       if ($('starBurst')) $('starBurst').textContent = '⭐'.repeat(Math.min(3, Math.max(1, gained)));
-      if ($('starMessage')) $('starMessage').textContent = message || ('أحسنت! +' + gained + ' ⭐');
+      if ($('starMessage')) $('starMessage').textContent = message || ('برافو! +' + gained + ' ⭐');
       $('starOverlay').classList.add('active');
       $('starOverlay').style.display = 'flex';
       setTimeout(function () {
@@ -199,7 +199,7 @@
       var levelSelect = $('levelSelect');
       var currentLvl = levelSelect ? parseInt(levelSelect.value, 10) : 1;
       var nextLvl = Math.min(3, currentLvl + 1);
-      addStars(3, ' ! ممتاز لقد أنهيت الجولة  🎉');
+      addStars(3, ' ! برافو ');
       if (levelSelect) levelSelect.value = String(nextLvl);
       loadLevel(nextLvl);
       return;
@@ -230,7 +230,7 @@
         // FR27: Award stars and reward animation 
         if (isCorrect) {
           solvedCurrent = true;
-          addStars(1, ' ! أحسنت +1 ⭐');
+          addStars(1, ' ! برافو +1 ⭐');
 
           // FR23: Offer optional say-aloud 
           // Try optional backend attempt log if available
@@ -257,7 +257,7 @@
           }, 4500);
         } else {
           if ($('speechFeedback')) {
-            $('speechFeedback').textContent = 'جرب تاني! Try another card.';
+            $('speechFeedback').textContent = 'جرب تاني! Try again.';
           }
         }
       };
@@ -333,7 +333,7 @@
         if (!currentQ) return;
         var btn = $('bonusMicBtn');
         btn.disabled = true;
-        if ($('speechFeedback')) $('speechFeedback').textContent = '🎙️ Listening... انطق الكلمة دلوقتي!';
+        if ($('speechFeedback')) $('speechFeedback').textContent = '🎙️ Listening... انطق الكلمة !';
         try {
           var wav = await recordShortWav(2500);
           var form = new FormData();
@@ -348,7 +348,7 @@
             if ($('speechFeedback')) $('speechFeedback').textContent = data.error;
           } else {
             var bonusStars = parseInt(data.stars || 1, 10);
-            addStars(bonusStars, '! أحسنت +' + bonusStars + ' ⭐');
+            addStars(bonusStars, '! برافو +' + bonusStars + ' ⭐');
             if ($('speechFeedback')) {
               $('speechFeedback').textContent = '⭐ +' + bonusStars + ' Stars! Heard: "' + (data.heard || currentQ.target_word) + '"';
             }

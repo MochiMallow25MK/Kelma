@@ -54,7 +54,7 @@ $totalStars = (int)($starStmt->get_result()->fetch_assoc()['total_stars'] ?? 0);
         <div>
           <label for="levelSelect"><strong>Level Progress:</strong></label>
           <select id="levelSelect" class="btn-pill btn-yellow" style="padding:8px 16px;">
-            <option value="1">Level 1: Objects (الأشياء والحيوانات)</option>
+            <option value="1">Level 1: Objects (الحاجات والحيوانات)</option>
             <option value="2">Level 2: Actions (الأفعال)</option>
             <option value="3">Level 3: Categories (التصنيفات)</option>
           </select>
@@ -81,7 +81,7 @@ $totalStars = (int)($starStmt->get_result()->fetch_assoc()['total_stars'] ?? 0);
   <div class="star-overlay" id="starOverlay" style="display:none;">
     <div class="star-popup">
       <div class="star-burst" id="starBurst">⭐⭐</div>
-      <h2 id="starMessage" style="margin:12px 0 0;">أحسنت!</h2>
+      <h2 id="starMessage" style="margin:12px 0 0;">برافو!</h2>
     </div>
   </div>
 
