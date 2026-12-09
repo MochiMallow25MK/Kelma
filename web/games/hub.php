@@ -78,22 +78,22 @@ $childDisplayName = $child['full_name'] ?? $child['name'] ?? 'Hero';
       <div class="game-card say-it">
         <div style="font-size:3.5rem;">🗣️</div>
         <h2>SAY IT &amp; COLLECT IT</h2>
-        <p>Practice target sounds &amp; Egyptian Arabic words!</p>
+        <p>Practice target sounds &amp; words!</p>
         <a href="/kelma/kelma/web/games/say-it.php?child_id=<?= $childId ?>" class="btn-pill btn-coral">Play Now ▶️</a>
       </div>
 
       <div class="game-card word-hunt">
         <div style="font-size:3.5rem;">🔍</div>
         <h2>WORD HUNT</h2>
-        <p>Find objects, actions &amp; categories + say aloud for bonus stars!</p>
+        <p>Find objects, actions &amp; categories!</p>
         <a href="/kelma/kelma/web/games/word-hunt.php?child_id=<?= $childId ?>" class="btn-pill btn-mint">Play Now ▶️</a>
       </div>
 
-      <div class="game-card rocket-locked">
+      <div class="game-card rocket">
         <div style="font-size:3.5rem;">🚀</div>
         <h2>SPEECH ROCKET</h2>
-        <p>Say words to fill the fuel meter &amp; launch!</p>
-        <span class="btn-pill btn-yellow" style="cursor:not-allowed;">🔒 Coming in Milestone 3</span>
+        <p>Read the sentences &amp; launch!</p>
+        <a href="/kelma/kelma/web/games/speech-rocket.php?child_id=<?= $childId ?>" class="btn-pill btn-yellow">Play Now ▶️</a>
       </div>
     </div>
 

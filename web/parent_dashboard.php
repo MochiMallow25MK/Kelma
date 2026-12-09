@@ -75,6 +75,8 @@ require __DIR__ . '/includes/header.php';
     <a class="btn btn-coral btn-big" href="/kelma/kelma/web/games/say-it.php?child_id=<?= $child_id ?>">Play: Say It &amp; Collect It</a>
     &nbsp;
     <a class="btn btn-mint btn-big" href="/kelma/kelma/web/games/word-hunt.php?child_id=<?= $child_id ?>">Play: Word Hunt</a>
+    &nbsp;
+    <a class="btn btn-yellow btn-big" href="/kelma/kelma/web/games/speech-rocket.php?child_id=<?= $child_id ?>">Play: Speech Rocket</a>
   </div>
 </div>
 <?php require __DIR__ . '/includes/footer.php'; ?>

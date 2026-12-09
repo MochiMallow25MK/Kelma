@@ -92,6 +92,7 @@ body.kelma-kids {
 .game-card:hover { transform: translateY(-5px); }
 .game-card.say-it { border-color: var(--coral-red); }
 .game-card.word-hunt { border-color: var(--mint-green); }
+.game-card.rocket { border: 4px solid var(--sunshine-yellow); }
 .game-card.rocket-locked { border-color: #CBD5E1; opacity: 0.78; }
 
 .mission-banner {
