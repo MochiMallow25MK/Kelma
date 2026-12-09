@@ -154,9 +154,9 @@ $childName = htmlspecialchars($child['full_name'] ?? $child['name'] ?? 'Hero');
 
     <div class="sr-level-group" role="group" aria-label="Choose game level">
       <span class="sr-level-label">Level:</span>
-      <button type="button" class="sr-level-btn active" data-level="easy">Easy</button>
-      <button type="button" class="sr-level-btn" data-level="medium">Medium</button>
-      <button type="button" class="sr-level-btn" data-level="hard">Hard</button>
+      <button type="button" class="sr-level-btn active" data-level="easy">Easy (2)</button>
+      <button type="button" class="sr-level-btn" data-level="medium">Medium (3)</button>
+      <button type="button" class="sr-level-btn" data-level="hard">Hard (5)</button>
     </div>
 
     <div class="sr-hud-badges">
@@ -171,7 +171,7 @@ $childName = htmlspecialchars($child['full_name'] ?? $child['name'] ?? 'Hero');
         <h1>🚀 Speech Rocket — <?= $childName ?></h1>
         <p class="sr-subtitle">Read each Egyptian Arabic sentence aloud to fill the rocket fuel meter and blast off!</p>
       </div>
-      <button type="button" class="sr-reset-btn" id="srNewRoundBtn">🔄 New Sentences</button>
+      <button type="button" class="sr-reset-btn" id="srNewRoundBtn">🔄 Restart Level</button>
     </div>
 
     <!-- ROCKET LAUNCH TOWER & FUEL METER -->
@@ -204,13 +204,13 @@ $childName = htmlspecialchars($child['full_name'] ?? $child['name'] ?? 'Hero');
     <!-- SENTENCE PROMPT -->
     <section class="sr-prompt-card" aria-label="Sentence Prompt">
       <div class="sr-prompt-top">
-        <div class="sr-prompt-heading">Sentence Prompt (7 Egyptian Arabic Categories)</div>
+        <div class="sr-prompt-heading">Egyptian Arabic Sentence Prompt</div>
         <div class="sr-counter-badge" id="srSentenceCounter">Sentence 1 of 2</div>
       </div>
 
       <div class="sr-meta-strip">
-        <span class="sr-tag pattern" id="srPatternTag">Structure: Subject - Verb (فاعل - فعل)</span>
-        <span class="sr-tag category" id="srCategoriesTag">Categories: الحيوانات • الأكل</span>
+        <span class="sr-tag pattern" id="srPatternTag">Level: Easy</span>
+        <span class="sr-tag category" id="srCategoriesTag">Topic: Everyday Egyptian Arabic</span>
       </div>
 
       <div class="sr-sentence-box">

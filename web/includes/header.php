@@ -10,7 +10,7 @@
 </head>
 <body>
 <nav class="navbar">
-  <a class="logo" href="/kelma/kelma/web/index.php">Kelma ☃️</a>
+  <a class="logo" href="/kelma/kelma/web/index.php">Kelma 🎄</a>
   <div class="nav-links">
     <a href="/kelma/kelma/web/AboutUs.php">About Us</a>
     <a href="/kelma/kelma/web/ContactUs.php">Contact Us</a>

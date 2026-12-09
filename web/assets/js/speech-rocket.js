@@ -1,79 +1,79 @@
 (() => {
-  // 7 Egyptian Arabic categories/datasets with subjects, verbs, and adjectives
-  const CATEGORIES = {
-    animals: {
-      label: 'الحيوانات',
-      subjects: ['القطة', 'الكلب', 'العصفور', 'الأرنب'],
-      verbs: ['بتجري', 'بتاكل', 'بيطير', 'بينط'],
-      adjectives: ['السريعة', 'الصغير', 'الجميل', 'النشيط']
-    },
-    food: {
-      label: 'الأكل',
-      subjects: ['الولد', 'البنت', 'الطفل', 'الماما'],
-      verbs: ['بيحب', 'بتاكل', 'بيشرب', 'بتعمل'],
-      adjectives: ['اللذيذ', 'الطازة', 'الجميل', 'الحلو']
-    },
-    home: {
-      label: 'البيت',
-      subjects: ['البابا', 'الأخت', 'الأخ', 'الجد'],
-      verbs: ['بيفتح', 'بترتب', 'بيقفل', 'بيقعد'],
-      adjectives: ['الكبير', 'النظيف', 'المريح', 'الجديد']
-    },
-    school: {
-      label: 'المدرسة',
-      subjects: ['التلميذ', 'التلميذة', 'المدرس', 'الصديق'],
-      verbs: ['بيكتب', 'بتقرا', 'بيشرح', 'بيرسم'],
-      adjectives: ['الشاطر', 'المجتهد', 'الذكي', 'المبدع']
-    },
-    colors: {
-      label: 'الألوان',
-      subjects: ['الوردة', 'البالون', 'الكتاب', 'القلم'],
-      verbs: ['بتلمع', 'بيطير', 'بيظهر', 'بيكتب'],
-      adjectives: ['الأحمر', 'الأصفر', 'الأخضر', 'الأزرق']
-    },
-    nature: {
-      label: 'الطبيعة',
-      subjects: ['الشمس', 'الهواء', 'المطر', 'البحر'],
-      verbs: ['بتنور', 'بيجري', 'بينزل', 'بيلمع'],
-      adjectives: ['الدافية', 'النقي', 'الجميل', 'الواسع']
-    },
-    feelings: {
-      label: 'المشاعر',
-      subjects: ['البطل', 'البطلة', 'الطفل', 'الصديق'],
-      verbs: ['بيفرح', 'بتضحك', 'بيتحمس', 'بيشكر'],
-      adjectives: ['السعيد', 'المبسوط', 'الشجاع', 'الممتن']
-    }
-  };
-
-  const CATEGORY_KEYS = Object.keys(CATEGORIES);
-
-  const LEVEL_CONFIG = {
-    easy: {
-      sentenceCount: 2,
-      wordsPerSentence: 2,
-      targetStars: 4,
-      patternText: 'Structure: Subject - Verb (فاعل - فعل)'
-    },
-    medium: {
-      sentenceCount: 3,
-      wordsPerSentence: 3,
-      targetStars: 6,
-      patternText: 'Structure: Subject - Verb - Adjective (فاعل - فعل - صفة)'
-    },
-    hard: {
-      sentenceCount: 5,
-      wordsPerSentence: 3,
-      targetStars: 10,
-      patternText: 'Structure: Subject - Verb - Adjective (فاعل - فعل - صفة)'
-    }
+  const HARDCODED_SENTENCES = {
+    easy: [
+      {
+        text: 'القطة بتاكل',
+        translit: 'El-otta bitaakol',
+        meaning: 'The cat is eating',
+        topic: 'Animals & Action'
+      },
+      {
+        text: 'الولد بيجري',
+        translit: 'El-walad bigri',
+        meaning: 'The boy is running',
+        topic: 'People & Action'
+      }
+    ],
+    medium: [
+      {
+        text: 'البنت بتشرب مية',
+        translit: 'El-bint bitshrab mayya',
+        meaning: 'The girl is drinking water',
+        topic: 'Daily Routine'
+      },
+      {
+        text: 'ماما بتطبخ في المطبخ',
+        translit: 'Mama bitotbokh fel-matbakh',
+        meaning: 'Mom is cooking in the kitchen',
+        topic: 'Family & Home'
+      },
+      {
+        text: 'الكلب بيلعب في الجنينة',
+        translit: "El-kalb bil'ab fel-geneina",
+        meaning: 'The dog is playing in the garden',
+        topic: 'Animals & Places'
+      }
+    ],
+    hard: [
+      {
+        text: 'الولد بيركب العجلة في الشارع الصبح',
+        translit: "El-walad birkab el-'agala fel-share' es-sobh",
+        meaning: 'The boy rides the bike in the street in the morning',
+        topic: 'Outdoors & Time'
+      },
+      {
+        text: 'البنت بتقرأ كتاب جميل في الأوضة',
+        translit: "El-bint bi-ti'ra kitab gameel fel-oda",
+        meaning: 'The girl is reading a nice book in the room',
+        topic: 'Reading & Home'
+      },
+      {
+        text: 'بابا بيغسل العربية قبل ما نخرج',
+        translit: "Baba bighsil el-'arabeyya abl ma nokhrog",
+        meaning: 'Dad washes the car before we go out',
+        topic: 'Family & Actions'
+      },
+      {
+        text: 'القطة الصغيرة بتنام على الكنبة الدافية',
+        translit: "El-otta es-soghayyara bitnam 'alal-kanaba ed-dafeyya",
+        meaning: 'The little cat sleeps on the warm couch',
+        topic: 'Animals & Home'
+      },
+      {
+        text: 'إحنا بنلعب كورة مع أصحابنا بعد المدرسة',
+        translit: "Ehna binl'ab kora ma'a as'habna ba'd el-madrasa",
+        meaning: 'We play ball with our friends after school',
+        topic: 'Friends & School'
+      }
+    ]
   };
 
   const STARS_PER_SENTENCE = 2;
 
   const bodyEl = document.body;
-  const endpoint = bodyEl.dataset.endpoint || '';
+  const endpoint = bodyEl.dataset.endpoint || window.location.href;
 
-  const levelBtns = Array.from(document.querySelectorAll('.sr-level-btn'));
+  const levelButtons = Array.from(document.querySelectorAll('.sr-level-btn'));
   const levelStarsBadge = document.getElementById('srLevelStarsBadge');
   const totalStarsBadge = document.getElementById('srTotalStarsBadge');
   const newRoundBtn = document.getElementById('srNewRoundBtn');
@@ -98,339 +98,287 @@
   const transcriptEl = document.getElementById('srTranscript');
 
   let currentLevel = 'easy';
-  let sentences = [];
   let currentIndex = 0;
-  let earnedStars = 0;
-  let isLaunched = false;
+  let completedIndices = new Set();
+  let isAwarding = false;
+  let recognition = null;
   let isListening = false;
-  let mediaRecorder = null;
-  let audioChunks = [];
 
-  function pickRandom(arr) {
-    return arr[Math.floor(Math.random() * arr.length)];
+  function getLevelList(level = currentLevel) {
+    return HARDCODED_SENTENCES[level] || HARDCODED_SENTENCES.easy;
   }
 
-  function normalizeArabic(text) {
-    return (text || '')
-      .toLowerCase()
-      .replace(/[ًٌٍَُِّْـ]/g, '')
+  function getTargetStars() {
+    return getLevelList().length * STARS_PER_SENTENCE;
+  }
+
+  function getLevelStars() {
+    return completedIndices.size * STARS_PER_SENTENCE;
+  }
+
+  function normalizeArabic(str) {
+    return (str || '')
+      .replace(/[\u064B-\u065F\u0670]/g, '') // strip tashkeel
       .replace(/[إأآا]/g, 'ا')
       .replace(/ى/g, 'ي')
       .replace(/ة/g, 'ه')
-      .replace(/[^\u0600-\u06FF\s]/g, ' ')
+      .replace(/[^\u0621-\u064A\s]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
   }
 
-  function generateSentenceForLevel(level) {
-    const cfg = LEVEL_CONFIG[level];
-    const catKey1 = pickRandom(CATEGORY_KEYS);
-    const catKey2 = pickRandom(CATEGORY_KEYS);
-    const catKey3 = pickRandom(CATEGORY_KEYS);
-
-    const cat1 = CATEGORIES[catKey1];
-    const cat2 = CATEGORIES[catKey2];
-    const cat3 = CATEGORIES[catKey3];
-
-    const subject = pickRandom(cat1.subjects);
-    const verb = pickRandom(cat2.verbs);
-
-    const words = [
-      { role: 'Subject / فاعل', text: subject, category: cat1.label },
-      { role: 'Verb / فعل', text: verb, category: cat2.label }
-    ];
-
-    if (cfg.wordsPerSentence === 3) {
-      const adj = pickRandom(cat3.adjectives);
-      words.push({ role: 'Adjective / صفة', text: adj, category: cat3.label });
-    }
-
-    const uniqueCats = [...new Set(words.map((w) => w.category))];
-
-    return {
-      text: words.map((w) => w.text).join(' '),
-      words,
-      categories: uniqueCats,
-      solved: false
-    };
-  }
-
-  function buildRound(level) {
-    const cfg = LEVEL_CONFIG[level];
-    sentences = Array.from({ length: cfg.sentenceCount }, () => generateSentenceForLevel(level));
-    currentIndex = 0;
-    earnedStars = 0;
-    isLaunched = false;
-
-    rocketEl.classList.remove('launched', 'fueled');
-    winBannerEl.classList.remove('show');
-    micBtn.disabled = false;
-    verifyBtn.disabled = false;
-    transcriptEl.textContent = '';
-
-    setFeedback(
-      `Level ${level.toUpperCase()}: Read sentence 1 of ${sentences.length} aloud to earn +2 stars!`,
-      ''
-    );
-    renderAll();
-  }
-
-  function setFeedback(message, type) {
+  function setFeedback(message, type = '') {
     feedbackEl.textContent = message;
     feedbackEl.className = 'sr-feedback' + (type ? ` ${type}` : '');
   }
 
   function renderFuelMeter() {
-    const cfg = LEVEL_CONFIG[currentLevel];
-    const target = cfg.targetStars;
-    const clampedStars = Math.min(earnedStars, target);
-    const percent = Math.round((clampedStars / target) * 100);
+    const levelStars = getLevelStars();
+    const targetStars = getTargetStars();
+    const pct = Math.min(100, Math.round((levelStars / targetStars) * 100));
 
-    fuelTitleEl.textContent = `FUEL LEVEL (${target} Stars to Launch)`;
-    fuelPercentEl.textContent = `${percent}% (${clampedStars} / ${target} Stars)`;
-    fuelFillEl.style.width = `${percent}%`;
-    levelStarsBadge.textContent = `⭐ Level Stars: ${clampedStars} / ${target}`;
+    fuelTitleEl.textContent = `FUEL LEVEL (${targetStars} Stars to Launch)`;
+    fuelPercentEl.textContent = `${pct}% (${levelStars} / ${targetStars} Stars)`;
+    fuelFillEl.style.width = `${pct}%`;
+    levelStarsBadge.textContent = `⭐ Level Stars: ${levelStars} / ${targetStars}`;
 
-    if (clampedStars > 0 && !isLaunched) {
-      rocketEl.classList.add('fueled');
-    }
+    rocketEl.classList.remove('fueled', 'launched');
 
-    if (clampedStars >= target) {
-      fuelStatusEl.textContent = 'Fuel tank is 100% full! Liftoff!';
-      rocketEl.classList.remove('fueled');
-      rocketEl.classList.add('launched');
+    if (levelStars >= targetStars) {
+      rocketEl.classList.add('fueled', 'launched');
+      fuelStatusEl.textContent = `Fuel full (${targetStars}/${targetStars} stars)! Rocket launched! 🚀`;
       winBannerEl.classList.add('show');
-      isLaunched = true;
-      micBtn.disabled = true;
-      verifyBtn.disabled = true;
     } else {
-      const remainingStars = target - clampedStars;
-      fuelStatusEl.textContent = `Earn ${remainingStars} more ${remainingStars === 1 ? 'star' : 'stars'} to launch!`;
+      winBannerEl.classList.remove('show');
+      if (levelStars > 0) {
+        rocketEl.classList.add('fueled');
+      }
+      const remaining = targetStars - levelStars;
+      fuelStatusEl.textContent = `Earn ${remaining} more star${remaining === 1 ? '' : 's'} to launch! (+${STARS_PER_SENTENCE} stars per sentence)`;
     }
   }
 
-  function renderSentencePrompt() {
-    const cfg = LEVEL_CONFIG[currentLevel];
-    const current = sentences[currentIndex] || sentences[sentences.length - 1];
+  function renderSentence() {
+    const list = getLevelList();
+    if (currentIndex >= list.length) {
+      currentIndex = 0;
+    }
+    const item = list[currentIndex];
+    const levelLabel = currentLevel.charAt(0).toUpperCase() + currentLevel.slice(1);
 
-    sentenceCounterEl.textContent = `Sentence ${Math.min(currentIndex + 1, sentences.length)} of ${sentences.length}`;
-    patternTagEl.textContent = cfg.patternText;
-    categoriesTagEl.textContent = `Categories: ${current.categories.join(' • ')}`;
-    sentenceTextEl.textContent = current.text;
+    sentenceCounterEl.textContent = `Sentence ${currentIndex + 1} of ${list.length}`;
+    patternTagEl.textContent = `Level: ${levelLabel} (${list.length} sentences)`;
+    categoriesTagEl.textContent = `Topic: ${item.topic}`;
+    sentenceTextEl.textContent = item.text;
 
+    const words = item.text.split(/\s+/).filter(Boolean);
     wordChipsEl.innerHTML = '';
-    current.words.forEach((w) => {
+    words.forEach((word) => {
       const chip = document.createElement('div');
       chip.className = 'sr-word-chip';
-      chip.innerHTML = `<span>${w.role} • ${w.category}</span>${w.text}`;
+      chip.innerHTML = `${word}<span>${item.meaning}</span>`;
       wordChipsEl.appendChild(chip);
     });
+
+    const alreadyDone = completedIndices.has(currentIndex);
+    if (alreadyDone) {
+      setFeedback(`You already earned +${STARS_PER_SENTENCE} stars for this sentence! Try another or restart the level.`, 'success');
+    } else {
+      setFeedback(`Press the microphone and read "${item.text}" aloud to earn +${STARS_PER_SENTENCE} stars!`);
+    }
+    transcriptEl.textContent = '';
   }
 
-  function renderAll() {
-    renderFuelMeter();
-    renderSentencePrompt();
+  function speakCurrentSentence() {
+    const item = getLevelList()[currentIndex];
+    if (!item || !('speechSynthesis' in window)) {
+      setFeedback('Audio playback is not supported in this browser.', 'retry');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(item.text);
+    utterance.lang = 'ar-EG';
+    utterance.rate = 0.92;
+    window.speechSynthesis.speak(utterance);
   }
 
-  async function persistStarsToServer(sentenceText) {
-    if (!endpoint) return;
+  async function awardStarsForCurrentSentence(spokenTranscript = '') {
+    if (isAwarding) return;
+
+    if (completedIndices.has(currentIndex)) {
+      setFeedback('Already awarded for this sentence! Moving to the next sentence...', 'success');
+      advanceToNextSentence();
+      return;
+    }
+
+    isAwarding = true;
+    micBtn.disabled = true;
+    verifyBtn.disabled = true;
+
+    const item = getLevelList()[currentIndex];
+
     try {
       const formData = new URLSearchParams();
       formData.append('action', 'award_stars');
       formData.append('stars', String(STARS_PER_SENTENCE));
       formData.append('level', currentLevel);
-      formData.append('sentence', sentenceText);
+      formData.append('sentence', item.text);
 
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: formData.toString()
       });
-      if (res.ok) {
-        const data = await res.json();
-        if (typeof data.total_stars === 'number') {
-          totalStarsBadge.textContent = `🏆 Total Stars: ${data.total_stars}`;
-        }
+      const data = await res.json();
+
+      completedIndices.add(currentIndex);
+      if (typeof data.total_stars === 'number') {
+        totalStarsBadge.textContent = `🏆 Total Stars: ${data.total_stars}`;
       }
-    } catch (_) {
-      // Keep local fuel meter responsive even if network request fails
+
+      renderFuelMeter();
+      setFeedback(`Awesome! +${STARS_PER_SENTENCE} stars earned for "${item.text}"!`, 'success');
+      if (spokenTranscript) {
+        transcriptEl.textContent = `Heard: ${spokenTranscript}`;
+      }
+
+      setTimeout(() => {
+        advanceToNextSentence();
+      }, 950);
+    } catch (err) {
+      completedIndices.add(currentIndex);
+      renderFuelMeter();
+      setFeedback(`Great job! +${STARS_PER_SENTENCE} stars earned!`, 'success');
+      setTimeout(() => {
+        advanceToNextSentence();
+      }, 950);
+    } finally {
+      isAwarding = false;
+      micBtn.disabled = false;
+      verifyBtn.disabled = false;
     }
   }
 
-  async function awardSentenceSuccess(spokenText) {
-    const targetSentence = sentences[currentIndex];
-    if (!targetSentence || targetSentence.solved || isLaunched) return;
-
-    targetSentence.solved = true;
-    earnedStars += STARS_PER_SENTENCE;
-
-    if (spokenText) {
-      transcriptEl.textContent = `سمعناك بتقول: "${spokenText}"`;
+  function advanceToNextSentence() {
+    const list = getLevelList();
+    for (let offset = 1; offset <= list.length; offset++) {
+      const nextIdx = (currentIndex + offset) % list.length;
+      if (!completedIndices.has(nextIdx)) {
+        currentIndex = nextIdx;
+        renderSentence();
+        return;
+      }
     }
+    currentIndex = (currentIndex + 1) % list.length;
+    renderSentence();
+  }
 
-    setFeedback(
-      `Great job! +2 ⭐ added to the rocket fuel meter!`,
-      'success'
-    );
+  function evaluateSpokenText(transcript) {
+    const item = getLevelList()[currentIndex];
+    const targetNorm = normalizeArabic(item.text);
+    const spokenNorm = normalizeArabic(transcript);
+    transcriptEl.textContent = `Heard: ${transcript}`;
 
-    await persistStarsToServer(targetSentence.text);
-
-    const cfg = LEVEL_CONFIG[currentLevel];
-    if (earnedStars >= cfg.targetStars) {
-      renderFuelMeter();
+    if (!spokenNorm) {
+      setFeedback("I didn't catch that clearly. Try reading the sentence again!", 'retry');
       return;
     }
 
-    if (currentIndex + 1 < sentences.length) {
-      currentIndex += 1;
-      renderAll();
+    const targetWords = targetNorm.split(' ').filter(Boolean);
+    const spokenWords = new Set(spokenNorm.split(' ').filter(Boolean));
+    const matchedCount = targetWords.filter((w) => spokenWords.has(w)).length;
+    const ratio = targetWords.length > 0 ? matchedCount / targetWords.length : 0;
+
+    if (spokenNorm.includes(targetNorm) || ratio >= 0.5) {
+      awardStarsForCurrentSentence(transcript);
     } else {
-      renderFuelMeter();
+      setFeedback(`Good try! You said "${transcript}". Try saying "${item.text}" again or tap "✅ I Read It!".`, 'retry');
     }
   }
 
-  function isPronunciationMatch(spoken, target) {
-    const normSpoken = normalizeArabic(spoken);
-    const normTarget = normalizeArabic(target);
-    if (!normSpoken || !normTarget) return false;
-    if (normSpoken === normTarget || normSpoken.includes(normTarget)) return true;
-
-    const targetWords = normTarget.split(' ').filter(Boolean);
-    const spokenWords = normSpoken.split(' ').filter(Boolean);
-    const matchedCount = targetWords.filter((tw) =>
-      spokenWords.some((sw) => sw === tw || sw.includes(tw) || tw.includes(sw))
-    ).length;
-
-    return matchedCount >= Math.max(1, Math.ceil(targetWords.length * 0.6));
-  }
-
-  function speakTargetSentence() {
-    const targetSentence = sentences[currentIndex];
-    if (!targetSentence) return;
-
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(targetSentence.text);
-      utterance.lang = 'ar-EG';
-      utterance.rate = 0.9;
-      window.speechSynthesis.speak(utterance);
+  function setupSpeechRecognition() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      return null;
     }
-  }
+    const rec = new SpeechRecognition();
+    rec.lang = 'ar-EG';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
 
-  async function startAudioCapture() {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      audioChunks = [];
-      mediaRecorder = new MediaRecorder(stream);
-      mediaRecorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) audioChunks.push(e.data);
-      };
-      mediaRecorder.onstop = () => {
-        stream.getTracks().forEach((track) => track.stop());
-      };
-      mediaRecorder.start();
-    } catch (_) {
-      // Microphone permission declined or unavailable
-    }
-  }
-
-  function stopAudioCapture() {
-    if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-      mediaRecorder.stop();
-    }
-  }
-
-  function startSpeechRecognition() {
-    if (isLaunched) return;
-
-    const SpeechRecognitionCtor =
-      window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    const currentSentence = sentences[currentIndex];
-    if (!currentSentence) return;
-
-    if (!SpeechRecognitionCtor) {
-      setFeedback(
-        'Speech recognition is not supported in this browser. You can use "✅ I Read It! (+2 ⭐)" to test.',
-        'retry'
-      );
-      return;
-    }
-
-    if (isListening) return;
-
-    const recognition = new SpeechRecognitionCtor();
-    recognition.lang = 'ar-EG';
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 3;
-
-    isListening = true;
-    micBtn.classList.add('listening');
-    micBtn.textContent = '🎙️ LISTENING...';
-    setFeedback('Listening... read the sentence clearly!', '');
-    startAudioCapture();
-
-    let handledResult = false;
-
-    recognition.onresult = async (event) => {
-      handledResult = true;
-      const alternatives = Array.from(event.results[0] || []).map((alt) => alt.transcript);
-      const bestTranscript = alternatives[0] || '';
-      transcriptEl.textContent = bestTranscript ? `سمعناك بتقول: "${bestTranscript}"` : '';
-
-      const matched = alternatives.some((t) => isPronunciationMatch(t, currentSentence.text));
-      if (matched) {
-        await awardSentenceSuccess(bestTranscript);
-      } else {
-        setFeedback(
-          `Almost! Try reading "${currentSentence.text}" again to earn +2 ⭐.`,
-          'retry'
-        );
-      }
+    rec.onstart = () => {
+      isListening = true;
+      micBtn.classList.add('listening');
+      micBtn.textContent = '🛑 LISTENING...';
+      setFeedback('Speak clearly in Egyptian Arabic...');
     };
 
-    recognition.onerror = () => {
-      handledResult = true;
-      setFeedback(
-        'Could not hear clearly. Try pressing the mic again or use "✅ I Read It! (+2 ⭐)".',
-        'retry'
-      );
+    rec.onresult = (event) => {
+      const transcript = event.results?.[0]?.[0]?.transcript || '';
+      evaluateSpokenText(transcript);
     };
 
-    recognition.onend = () => {
-      stopAudioCapture();
+    rec.onerror = () => {
+      setFeedback('Microphone couldn’t hear clearly. Try again or tap "✅ I Read It!".', 'retry');
+    };
+
+    rec.onend = () => {
       isListening = false;
       micBtn.classList.remove('listening');
       micBtn.textContent = '🎙️ PRESS TO SPEAK';
-      if (!handledResult && !isLaunched) {
-        setFeedback('No speech detected. Press the mic and try again!', 'retry');
-      }
     };
 
-    recognition.start();
+    return rec;
   }
 
-  levelBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const chosenLevel = btn.dataset.level;
-      if (!LEVEL_CONFIG[chosenLevel]) return;
-      currentLevel = chosenLevel;
-      levelBtns.forEach((b) => b.classList.toggle('active', b === btn));
-      buildRound(currentLevel);
+  function switchLevel(level) {
+    if (!HARDCODED_SENTENCES[level]) return;
+    currentLevel = level;
+    currentIndex = 0;
+    completedIndices = new Set();
+
+    levelButtons.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.level === level);
     });
+
+    renderFuelMeter();
+    renderSentence();
+  }
+
+  levelButtons.forEach((btn) => {
+    btn.addEventListener('click', () => switchLevel(btn.dataset.level));
   });
 
-  micBtn.addEventListener('click', startSpeechRecognition);
-  listenBtn.addEventListener('click', speakTargetSentence);
+  newRoundBtn.addEventListener('click', () => {
+    switchLevel(currentLevel);
+  });
+
+  listenBtn.addEventListener('click', speakCurrentSentence);
+
   verifyBtn.addEventListener('click', () => {
-    const currentSentence = sentences[currentIndex];
-    if (currentSentence && !isLaunched) {
-      awardSentenceSuccess(currentSentence.text);
+    awardStarsForCurrentSentence('');
+  });
+
+  micBtn.addEventListener('click', () => {
+    if (!recognition) {
+      recognition = setupSpeechRecognition();
+    }
+    if (!recognition) {
+      setFeedback('Speech recognition isn’t supported in this browser—use "🔊 Listen" or "✅ I Read It!" to earn stars.', 'retry');
+      return;
+    }
+    if (isListening) {
+      recognition.stop();
+    } else {
+      try {
+        recognition.start();
+      } catch (e) {
+        setFeedback('Microphone is already starting—please wait a moment.', 'retry');
+      }
     }
   });
-  newRoundBtn.addEventListener('click', () => buildRound(currentLevel));
 
-  // Initialize Easy level on load
-  buildRound(currentLevel);
+  // Initial render
+  renderFuelMeter();
+  renderSentence();
 })();
