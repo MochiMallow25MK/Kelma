@@ -54,8 +54,8 @@ require __DIR__ . '/includes/header.php';
   <p>
     Child: <span class="badge"><?= e($child_name) ?></span>
     &nbsp;
-    <a class="btn btn-yellow" href="/kelma/kelma/web/parent/child_profile.php?child_id=<?= $child_id ?>">👶 Child Profile</a>
-    <a class="btn btn-mint" href="/kelma/kelma/web/games/hub.php?child_id=<?= $child_id ?>">🎮 Kids Hub</a>
+    <a class="btn btn-blue" href="/kelma/kelma/web/parent/child_profile.php?child_id=<?= $child_id ?>">👶 Child Profile</a>
+    <a class="btn btn-yellow" href="/kelma/kelma/web/games/hub.php?child_id=<?= $child_id ?>">🎮 Kids Hub</a>
   </p>
 
   <div class="grid-3">
@@ -70,7 +70,7 @@ require __DIR__ . '/includes/header.php';
     <?php if ($plan): ?>
       <p><?= e($plan['reason']) ?> (Target sound: /<?= e($plan['phoneme']) ?>/, level <?= (int)$plan['difficulty'] ?>)</p>
     <?php else: ?>
-      <p>No plan yet. Start a game and the agent will choose the first words.</p>
+      <p>No plan yet, Play freely!</p>
     <?php endif; ?>
     <a class="btn btn-coral btn-big" href="/kelma/kelma/web/games/say-it.php?child_id=<?= $child_id ?>">Play: Say It &amp; Collect It</a>
     &nbsp;

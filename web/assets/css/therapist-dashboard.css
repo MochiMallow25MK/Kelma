@@ -1,0 +1,386 @@
+/* Kelma Therapist Clinical Portal Stylesheet */
+:root {
+  --td-coral: #FF5964;
+  --td-coral-dark: #D9414C;
+  --td-yellow: #FFD166;
+  --td-yellow-dark: #E2B142;
+  --td-mint: #06D6A0;
+  --td-mint-dark: #04A87D;
+  --td-blue: #118AB2;
+  --td-blue-dark: #0C6B8B;
+  --td-purple: #8338EC;
+  --td-bg: #F8F9FA;
+  --td-navy: #073B4C;
+  --td-muted: #56707A;
+  --td-card: #FFFFFF;
+  --td-radius: 22px;
+  --td-shadow: 0 10px 28px rgba(7, 59, 76, 0.08);
+}
+
+.therapist-portal {
+  padding-bottom: 3rem;
+}
+
+/* Hero Banner */
+.td-hero {
+  background: linear-gradient(125deg, #FFF5DC 0%, #E7F9F3 52%, #E6F5FC 100%);
+  border: 3px solid #DDF1F7;
+  border-radius: var(--td-radius);
+  padding: 1.8rem 2rem;
+  box-shadow: var(--td-shadow);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 1.8rem;
+}
+
+.td-hero h1 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  color: var(--td-navy);
+}
+
+.td-hero p {
+  margin: 0;
+  color: var(--td-muted);
+  font-weight: 600;
+}
+
+.td-hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.td-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  background: #FFFFFF;
+  color: var(--td-navy);
+  border: 2px solid var(--td-blue);
+}
+
+.td-chip.mint {
+  background: #E2FAF2;
+  border-color: var(--td-mint);
+}
+
+.td-chip.yellow {
+  background: #FFF6DC;
+  border-color: var(--td-yellow);
+}
+
+/* KPI Summary Cards */
+.td-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.1rem;
+  margin-bottom: 1.8rem;
+}
+
+.td-stat-card {
+  background: var(--td-card);
+  border-radius: 20px;
+  padding: 1.25rem 1.4rem;
+  box-shadow: var(--td-shadow);
+  border-top: 6px solid var(--td-blue);
+  transition: transform 0.18s ease;
+}
+
+.td-stat-card:hover {
+  transform: translateY(-3px);
+}
+
+.td-stat-card.coral { border-top-color: var(--td-coral); }
+.td-stat-card.mint  { border-top-color: var(--td-mint); }
+.td-stat-card.yellow { border-top-color: var(--td-yellow); }
+.td-stat-card.purple { border-top-color: var(--td-purple); }
+
+.td-stat-label {
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--td-muted);
+}
+
+.td-stat-value {
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: var(--td-navy);
+  margin-top: 0.25rem;
+  line-height: 1.1;
+}
+
+/* Alerts */
+.td-alert {
+  padding: 0.95rem 1.25rem;
+  border-radius: 16px;
+  font-weight: 700;
+  margin-bottom: 1.4rem;
+  box-shadow: 0 4px 12px rgba(7, 59, 76, 0.06);
+}
+
+.td-alert.ok {
+  background: #E2FAF2;
+  border: 2px solid var(--td-mint);
+  color: var(--td-navy);
+}
+
+.td-alert.err {
+  background: #FFE5E8;
+  border: 2px solid var(--td-coral);
+  color: var(--td-navy);
+}
+
+/* Section Panels */
+.td-panel {
+  background: var(--td-card);
+  border-radius: var(--td-radius);
+  padding: 1.6rem 1.8rem;
+  box-shadow: var(--td-shadow);
+  margin-bottom: 1.8rem;
+  border: 2px solid #EDF2F5;
+}
+
+.td-panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px dashed #E3ECF0;
+}
+
+.td-panel-header h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: var(--td-navy);
+}
+
+/* Buttons */
+.td-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.52rem 1.05rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.td-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.98);
+}
+
+.td-btn-sm {
+  padding: 0.36rem 0.78rem;
+  font-size: 0.82rem;
+}
+
+.td-btn-blue   { background: var(--td-blue); color: #FFFFFF; box-shadow: 0 3px 0 var(--td-blue-dark); }
+.td-btn-mint   { background: var(--td-mint); color: var(--td-navy); box-shadow: 0 3px 0 var(--td-mint-dark); }
+.td-btn-yellow { background: var(--td-yellow); color: var(--td-navy); box-shadow: 0 3px 0 var(--td-yellow-dark); }
+.td-btn-coral  { background: var(--td-coral); color: #FFFFFF; box-shadow: 0 3px 0 var(--td-coral-dark); }
+.td-btn-ghost  { background: #EEF3F6; color: var(--td-navy); }
+
+/* Tables */
+.td-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 2px solid #E5EEF2;
+}
+
+.td-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #FFFFFF;
+  min-width: 680px;
+}
+
+.td-table th {
+  background: var(--td-navy);
+  color: #FFFFFF;
+  font-size: 0.88rem;
+  font-weight: 800;
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+}
+
+.td-table td {
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid #EAF0F3;
+  font-size: 0.95rem;
+  vertical-align: middle;
+}
+
+.td-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.td-table tr:hover td {
+  background: #FAFCFD;
+}
+
+/* Status Badges */
+.td-badge {
+  display: inline-block;
+  padding: 0.22rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.td-badge.pending,
+.td-badge.agent {
+  background: #FFF6DC;
+  color: var(--td-navy);
+  border: 1.5px solid var(--td-yellow);
+}
+
+.td-badge.approved,
+.td-badge.therapist {
+  background: #E2FAF2;
+  color: #046C51;
+  border: 1.5px solid var(--td-mint);
+}
+
+.td-badge.modified,
+.td-badge.therapist_modified {
+  background: #E3F4FA;
+  color: var(--td-blue-dark);
+  border: 1.5px solid var(--td-blue);
+}
+
+.td-badge.rejected {
+  background: #FFE5E8;
+  color: #A61C28;
+  border: 1.5px solid var(--td-coral);
+}
+
+/* Action Groups & Inline Forms */
+.td-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.td-inline-form {
+  display: inline;
+  margin: 0;
+}
+
+/* Create Plan & Edit Forms */
+.td-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.9rem;
+  align-items: end;
+}
+
+.td-field label {
+  display: block;
+  margin: 0 0 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--td-navy);
+}
+
+.td-field input,
+.td-field select,
+.td-field textarea {
+  width: 100%;
+  padding: 0.58rem 0.8rem;
+  border: 2px solid #D5E0E6;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--td-navy);
+  background: #FFFFFF;
+}
+
+.td-field input:focus,
+.td-field select:focus,
+.td-field textarea:focus {
+  outline: none;
+  border-color: var(--td-blue);
+}
+
+/* Modal Drawer for Editing Child or Modifying Plan */
+.td-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 59, 76, 0.52);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 999;
+}
+
+.td-modal-backdrop.open {
+  display: flex;
+}
+
+.td-modal-card {
+  width: 100%;
+  max-width: 520px;
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 1.6rem 1.8rem;
+  box-shadow: 0 18px 40px rgba(7, 59, 76, 0.22);
+  border-top: 7px solid var(--td-blue);
+}
+
+.td-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.td-modal-head h3 {
+  margin: 0;
+  color: var(--td-navy);
+}
+
+.td-modal-close {
+  border: 0;
+  background: #EEF3F6;
+  color: var(--td-navy);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.td-modal-body {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.td-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.2rem;
+}
